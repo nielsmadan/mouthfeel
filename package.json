@@ -38,8 +38,8 @@
     "release": "curtains"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.5.2",
-    "@opencode-ai/plugin": "^1.19.5",
+    "@earendil-works/pi-coding-agent": "^1.6.0",
+    "@opencode-ai/plugin": "^1.19.6",
     "@types/node": "^26.6.6",
     "esbuild": "^0.28.2",
     "lefthook": "^2.2.2",
