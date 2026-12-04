@@ -73,29 +73,36 @@ safe placeholders. Ignore rules do not protect files that are already tracked.
 
 ## Tag and create a draft release
 
-Releases use [curtains](https://github.com/nielsmadan/curtaincall); install it
-first with `brew install nielsmadan/tap/curtaincall`. From a clean, current
-`main` checkout, `npm run release` runs curtains, which proposes the first version
-as `0.9.0`, runs the checks, and asks for confirmation. After confirmation it
-updates versions, rebuilds and tests `dist`, commits those changes, and pushes
-`main` and an annotated tag atomically. It prints workflow and draft-release links
-and finishes; GitHub creates the draft asynchronously. This requires complete Git
-history and tags plus Git push access, but not the `gh` CLI. Local success confirms
-the push, not publication. Check the linked workflow, then inspect and publish the
-draft manually.
+Releases use [curtains](https://github.com/nielsmadan/curtaincall) 2.4 or later;
+install it first with `brew install nielsmadan/tap/curtaincall`. From a clean,
+current `main` checkout, `npm run release` runs curtains, which proposes the
+first version as `0.9.0`, runs the checks, and asks for confirmation. After
+confirmation it updates versions, rebuilds and tests `dist`, adds the release's
+entry to the top of `CHANGELOG.md` (the `feat`, `fix` and `perf` commits since
+the previous release, and breaking changes), commits those changes, and pushes
+`main` and an annotated tag atomically. Earlier changelog entries are never
+rewritten. It prints workflow and draft-release links and finishes; GitHub
+creates the draft asynchronously. This requires complete Git history and tags
+plus Git push access, but not the `gh` CLI. Local success confirms the push, not
+publication. Check the linked workflow, then inspect and publish the draft
+manually.
 
 Curtains never fetches: the fetched `origin/main` must be an ancestor of `HEAD`.
 Every historical `vMAJOR.MINOR.PATCH` tag must exist both locally and on origin
 and point to the same commit, not just the latest one.
 
-For later prompt refinements, use `npm run release -- patch`. Use
-`npm run release -- --dry-run` to preview without the tool check, running checks,
-or changing Git or release state. `--yes` explicitly confirms unattended execution.
+For later prompt refinements, use `npm run release -- patch`. Use `npm run
+release -- --dry-run` to preview without the tool check, running checks, or
+changing Git or release state; it prints the changelog entry. `--yes` explicitly
+confirms unattended execution.
 
 To manage the version, commit, and tag manually instead:
 
 1. Update `package.json` and both root version fields in `package-lock.json`.
    `npm version 0.9.1 --no-git-tag-version` can do this for the next patch release.
+   Add the version's entry at the top of `CHANGELOG.md` (create the file with a
+   `# Changelog` heading if it does not exist), headed `## 0.9.1 - YYYY-MM-DD`;
+   the tag workflow takes the release notes from it.
 2. Run release preparation with the intended tag and inspect the artifacts.
 3. Review and commit the source changes and regenerated `dist` files. Tag the
    committed release, never the older HEAD while release changes are uncommitted.
@@ -110,8 +117,9 @@ To manage the version, commit, and tag manually instead:
 5. The tag workflow checks that the tag is annotated, on `main` and the pushed
    commit (`curtains ci validate-tag`), repeats release preparation, rejects a
    tag/version mismatch, and uses `curtains ci publish` to upload the six archives,
-   checksums, and inventory to a **draft** GitHub release. Its notes are
-   GitHub-generated from the previous release tag (`curtains ci previous-tag`).
+   checksums, and inventory to a **draft** GitHub release. Its notes are the
+   version's `CHANGELOG.md` entry as tagged plus a compare link to the previous
+   release tag, when there is one (`curtains ci notes`).
    It does not publish to npm or update a marketplace branch.
 6. Inspect the draft, download its artifacts, verify checksums, and smoke-test
    the installation paths in [the installation guide](install.md). Publish the

@@ -183,7 +183,7 @@ This runs the checks and produces validated npm packages, host archives, a combi
 
 ### Create a draft release
 
-Install [curtains](https://github.com/nielsmadan/curtaincall) first
+Install [curtains](https://github.com/nielsmadan/curtaincall) 2.4 or later first
 (`brew install nielsmadan/tap/curtaincall`). Then run `npm run release` from a clean, current
 `main` checkout with complete Git history and tags, and Git push access to the repository.
 It proposes a version from commits since the latest release tag, runs `npm run check`, then prompts. Enter `y` to create the draft,
@@ -206,13 +206,14 @@ Curtains never fetches: the fetched `origin/main` must be an ancestor of `HEAD`,
 historical `v*` release tag must exist locally and on origin and point to the same commit.
 
 After confirmation, the command updates `package.json` and `package-lock.json`, rebuilds and tests
-all five generated packages, and commits those files with `dist/`. It atomically pushes `main`
-and the annotated tag, including existing local commits counted in the preview. It then prints
-workflow and release links and finishes. Publication runs asynchronously, so local success confirms
-the Git push. The workflow checks the tag with `curtains ci validate-tag`, then uses
-`curtains ci publish` to create a GitHub draft release with six archives, checksums, the release
-inventory and GitHub-generated notes since the previous tag. Check the linked workflow for publication
-success or failure. Inspect and publish the draft separately; npm registry publication is a
+all five generated packages, adds the release's entry to the top of `CHANGELOG.md`, and commits
+those files with `dist/`. It atomically pushes `main` and the annotated tag, including existing
+local commits counted in the preview. It then prints workflow and release links and finishes.
+Publication runs asynchronously, so local success confirms the Git push. The workflow checks the
+tag with `curtains ci validate-tag`, then uses `curtains ci publish` to create a GitHub draft
+release with six archives, checksums, the release inventory and, as notes, the version's
+`CHANGELOG.md` entry plus a compare link to the previous release tag, when there is one (`curtains ci notes`). Check the linked workflow for
+publication success or failure. Inspect and publish the draft separately; npm registry publication is a
 future distribution step.
 
 The checks and preparation steps live in `scripts/release.json`. Failed preparation or push leaves

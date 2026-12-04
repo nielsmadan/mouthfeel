@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: nielsmadan/curtaincall@v2.1.0
+      - uses: nielsmadan/curtaincall@v2.4.0
       - name: Validate annotated tag and ancestry
         run: |
           RELEASE_COMMIT=$(curtains ci validate-tag "$RELEASE_TAG" "$GITHUB_SHA")
@@ -33,16 +33,9 @@ jobs:
       - run: npm ci
       - run: npm run release:prepare -- --tag "$RELEASE_TAG"
       - name: Write release notes
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          PREV_TAG=$(curtains ci previous-tag "$RELEASE_TAG")
-          args=(-f "tag_name=$RELEASE_TAG" -f "target_commitish=$RELEASE_COMMIT")
-          if [ -n "$PREV_TAG" ]; then
-            args+=(-f "previous_tag_name=$PREV_TAG")
-          fi
-          gh api --method POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" "${args[@]}" \
-            --jq .body > "$RUNNER_TEMP/release-notes.md"
+          curtains ci notes --directory "$GITHUB_WORKSPACE" "$RELEASE_TAG" \
+            > "$RUNNER_TEMP/release-notes.md"
       - name: Create draft release
         env:
           GH_TOKEN: ${{ github.token }}
