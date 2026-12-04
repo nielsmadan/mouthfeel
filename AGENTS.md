@@ -6,7 +6,7 @@ A locally developed plugin that switches a coding-agent conversation into a chos
 |---------|-------------|
 | `npm run setup` | `npm ci`, install Git hooks, then run doctor. |
 | `npm run doctor` | Validate that dependencies and Git hooks are installed. |
-| `npm run check` | Release policy tests, `tsc --noEmit`, then build and run the test suite. |
+| `npm run check` | Release policy tests, `tsc --noEmit`, then build and run the test suite. The pre-push hook runs it through `curtains run`, so pushing needs `curtains` on `PATH` and `npm run release` skips it when the push passed. |
 | `npm run dev:claude` | Rebuild and reinstall the Claude plugin under a cache-busted version. |
 | `npm run dev:codex` | Same, for Codex. |
 | `npm run dev:pi` | Same, for Pi. |

@@ -5,6 +5,8 @@ pre-commit:
       run: npm run type-check
 
 pre-push:
+  piped: true
   commands:
     check:
-      run: npm run check
+      run: curtains run -- npm run check
+      priority: 1
