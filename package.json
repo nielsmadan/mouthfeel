@@ -38,12 +38,12 @@
     "release": "curtains"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "^1.8.0",
+    "@earendil-works/pi-coding-agent": "^1.10.0",
     "@opencode-ai/plugin": "^1.19.6",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
-    "lefthook": "^2.3.1",
-    "tsx": "^4.23.15",
+    "lefthook": "^2.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "yaml": "^2.9.1"
   }
